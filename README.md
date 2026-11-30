@@ -13,7 +13,6 @@ Terraform/
 │   ├── phase-3.0/
 │   ├── phase-4.0/
 │   └── phase-5.0/
-├── deploy.sh
 └── .gitignore
 ```
 

@@ -60,11 +60,6 @@ variable "allocated_storage" {
   default     = 20
 }
 
-variable "max_allocated_storage" {
-  description = "Maximum autoscaled storage in GB."
-  type        = number
-  default     = 100
-}
 
 variable "backup_retention_period" {
   description = "Automated backup retention in days."

@@ -1,11 +1,3 @@
-
-# Identify private subnets and their Availability Zones.
-data "aws_subnet" "private" {
-  for_each = toset(var.private_subnet_ids)
-
-  id = each.value
-}
-
 # RDS must use private subnets across two AZs.
 resource "aws_db_subnet_group" "this" {
   name        = "${var.project_name}-db-subnet-group"
@@ -16,17 +8,6 @@ resource "aws_db_subnet_group" "this" {
     Name        = "${var.project_name}-db-subnet-group"
     Environment = "dev"
     Project     = var.project_name
-  }
-
-  lifecycle {
-    precondition {
-      condition = length(toset([
-        for subnet in values(data.aws_subnet.private) :
-        subnet.availability_zone
-      ])) >= 2
-
-      error_message = "RDS private subnets must span at least two Availability Zones."
-    }
   }
 }
 

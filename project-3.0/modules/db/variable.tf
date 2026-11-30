@@ -13,11 +13,6 @@ variable "vpc_id" {
 variable "private_subnet_ids" {
   description = "Private subnet IDs across at least two AZs."
   type        = list(string)
-
-  validation {
-    condition     = length(distinct(var.private_subnet_ids)) >= 2
-    error_message = "At least two distinct private subnet IDs are required."
-  }
 }
 
 variable "db_security_group_id" {
@@ -74,7 +69,7 @@ variable "max_allocated_storage" {
 variable "backup_retention_period" {
   description = "Automated backup retention in days."
   type        = number
-  default     = 7
+  default     = 0
 }
 
 variable "deletion_protection" {

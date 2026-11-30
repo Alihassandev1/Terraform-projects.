@@ -13,3 +13,11 @@ output "private_subnet_ids" {
 output "private_route_table_ids" {
   value = aws_route_table.private_route_table[*].id
 }
+
+output "db_security_group_id" {
+  value = aws_security_group.db.id
+}
+
+output "app_security_group_id" {
+  value = aws_security_group.ec2.id
+}

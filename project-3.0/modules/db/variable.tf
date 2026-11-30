@@ -20,9 +20,9 @@ variable "private_subnet_ids" {
   }
 }
 
-variable "app_security_group_id" {
-  description = "Security group ID of the application."
-  type        = string
+variable "db_security_group_id" {
+  description = "Security group for DB"
+  type = string
 }
 
 variable "db_name" {
@@ -50,6 +50,7 @@ variable "master_username" {
 variable "engine_version" {
   description = "PostgreSQL engine version supported in the selected AWS region."
   type        = string
+  default = "17.12"
 }
 
 variable "instance_class" {

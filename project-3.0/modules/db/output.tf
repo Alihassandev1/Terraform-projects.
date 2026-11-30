@@ -19,11 +19,6 @@ output "db_identifier" {
   value       = aws_db_instance.this.identifier
 }
 
-output "db_security_group_id" {
-  description = "RDS security group ID."
-  value       = aws_security_group.db.id
-}
-
 output "db_subnet_group_name" {
   description = "RDS subnet group name."
   value       = aws_db_subnet_group.this.name

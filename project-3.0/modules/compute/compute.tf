@@ -67,10 +67,6 @@ resource "aws_ecs_task_definition" "backend" {
   ])
 }
 
-# --------------------------------
-# Frontend Task Definition
-# --------------------------------
-
 resource "aws_ecs_task_definition" "frontend" {
   family                   = "${var.project_name}-frontend"
   requires_compatibilities = ["FARGATE"]
@@ -105,10 +101,6 @@ resource "aws_ecs_task_definition" "frontend" {
   ])
 }
 
-# --------------------------------
-# Backend ECS Service
-# --------------------------------
-
 resource "aws_ecs_service" "backend" {
   name            = "${var.project_name}-backend-service"
   cluster         = aws_ecs_cluster.image.id
@@ -125,16 +117,20 @@ resource "aws_ecs_service" "backend" {
     rollback = true
   }
 
+  load_balancer {
+    target_group_arn = var.backend_target_group_arn
+    container_name   = "backend"
+    container_port   = var.backend_port
+  }
+
+  health_check_grace_period_seconds = 120
+
   network_configuration {
     subnets          = var.private_subnet_ids
     security_groups  = [var.app_security_group_id]
     assign_public_ip = false
   }
 }
-
-# --------------------------------
-# Frontend ECS Service
-# --------------------------------
 
 resource "aws_ecs_service" "frontend" {
   name            = "${var.project_name}-frontend-service"
@@ -151,6 +147,14 @@ resource "aws_ecs_service" "frontend" {
     enable   = true
     rollback = true
   }
+
+  load_balancer {
+    target_group_arn = var.frontend_target_group_arn
+    container_name   = "frontend"
+    container_port   = var.frontend_port
+  }
+
+  health_check_grace_period_seconds = 120
 
   network_configuration {
     subnets          = var.private_subnet_ids

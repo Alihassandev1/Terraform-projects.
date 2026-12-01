@@ -21,3 +21,8 @@ output "db_security_group_id" {
 output "app_security_group_id" {
   value = aws_security_group.ec2.id
 }
+
+output "alb_security_group_id" {
+  description = "ALB security group ID"
+  value       = aws_security_group.alb.id
+}

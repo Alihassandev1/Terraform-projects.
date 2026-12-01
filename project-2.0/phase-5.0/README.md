@@ -125,3 +125,52 @@ terraform destroy
 ```
 
 Destroy the bootstrap state bucket only when intentionally decommissioning the complete project.
+
+## Architecture Diagram
+
+```mermaid
+flowchart TB
+    USER["Operator<br/>Terraform CLI + AWS Credentials"]
+    STATE[("Remote State<br/>S3 backend — encrypted + lockfile — created by bootstrap")]
+
+    subgraph AWS["AWS — us-east-1"]
+        subgraph VPC["VPC — public / private segmentation"]
+            subgraph PUBLIC["Public Subnets — AZ A and AZ B"]
+                ALB["Application Load Balancer<br/>internet-facing — HTTP 80"]
+                NAT["NAT Gateways + Elastic IPs"]
+                IGW["Internet Gateway"]
+            end
+
+            subgraph PRIVATE["Private Subnets — AZ A and AZ B"]
+                ASG["Auto Scaling Group<br/>min 2 / desired 2 / max 4 — ELB health checks"]
+                LT["Launch Template<br/>Docker startup — IMDSv2 — encrypted gp3 20 GB"]
+                SG["EC2 Security Group<br/>app port only from ALB security group"]
+            end
+
+            EP[("S3 Gateway Endpoint<br/>private S3 access from private route tables")]
+        end
+
+        APP[("S3 Buckets<br/>versioned application bucket + imported bucket")]
+        SM["Secrets Manager<br/>DATABASE_URL / API_KEY"]
+        IAM["IAM — ec2-ssm-role + ec2-ssm-profile<br/>SSM + CloudWatch Agent + scoped secret read"]
+        CW["CloudWatch Logs<br/>/linkedops/application + /linkedops/system — 7 day retention"]
+        ALARM["CloudWatch Alarm<br/>CPU above 80 percent — AutoScalingGroupName dimension"]
+        SNS["SNS Topic + Email Subscription"]
+        DASH["CloudWatch Dashboard<br/>CPU and network metrics"]
+    end
+
+    USER -->|"HTTPS 443"| ALB
+    USER -.->|"terraform apply — HTTPS 443"| STATE
+    ALB -->|"HTTP 80 — /health target group"| ASG
+    ASG -->|"launches from"| LT
+    LT -.->|"attaches instance profile"| IAM
+    LT -->|"guarded by"| SG
+    NAT -.->|"private subnet egress — HTTPS 443"| LT
+    EP -.->|"GetObject / PutObject — HTTPS 443"| APP
+    IAM -.->|"GetSecretValue"| SM
+    ASG -->|"Agent logs and metrics — HTTPS 443"| CW
+    CW -->|"CPU above 80 percent"| ALARM
+    ALARM -->|"alert publish"| SNS
+    SNS -->|"email notification"| USER
+    CW -->|"metrics"| DASH
+```

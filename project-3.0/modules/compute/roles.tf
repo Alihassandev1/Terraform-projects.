@@ -36,8 +36,8 @@ resource "aws_iam_role_policy" "task_execution_secrets" {
       Action = ["secretsmanager:GetSecretValue"]
       Resource = [
         var.db_url_secret_arn,
-        var.jwt_secret_arn,
-        var.lambda_api_key_secret_arn
+        data.aws_secretsmanager_secret.jwt.arn,
+        data.aws_secretsmanager_secret.lambda_api_key.arn
       ]
     }]
   })
@@ -91,8 +91,8 @@ resource "aws_iam_role_policy" "task_secrets" {
       Action = ["secretsmanager:GetSecretValue"]
       Resource = [
         var.db_url_secret_arn,
-        var.jwt_secret_arn,
-        var.lambda_api_key_secret_arn
+        data.aws_secretsmanager_secret.jwt.arn,
+        data.aws_secretsmanager_secret.lambda_api_key.arn
       ]
     }]
   })

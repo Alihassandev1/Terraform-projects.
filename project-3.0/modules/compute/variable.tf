@@ -96,13 +96,3 @@ variable "db_url_secret_arn" {
   description = "Secret holding the full database connection URL"
   type        = string
 }
-
-variable "jwt_secret_arn" {
-  description = "Secret holding the JWT signing secret"
-  type        = string
-}
-
-variable "lambda_api_key_secret_arn" {
-  description = "Secret holding the shared API key used by the Lambda"
-  type        = string
-}

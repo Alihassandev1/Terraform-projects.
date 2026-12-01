@@ -1,3 +1,7 @@
+resource "aws_ecs_cluster" "image" {
+  name = "${var.project_name}-cluster"
+}
+
 resource "aws_ecs_task_definition" "backend" {
   family                   = "${var.project_name}-backend"
   requires_compatibilities = ["FARGATE"]
@@ -16,7 +20,7 @@ resource "aws_ecs_task_definition" "backend" {
       essential = true
 
       portMappings = [{
-        containerPort = 3001
+        containerPort = var.backend_port
         protocol      = "tcp"
       }]
 
@@ -84,7 +88,7 @@ resource "aws_ecs_task_definition" "frontend" {
       essential = true
 
       portMappings = [{
-        containerPort = 3000
+        containerPort = var.frontend_port
         protocol      = "tcp"
       }]
 

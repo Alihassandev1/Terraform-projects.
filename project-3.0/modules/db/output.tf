@@ -1,19 +1,3 @@
-
-output "db_endpoint" {
-  description = "RDS endpoint hostname."
-  value       = aws_db_instance.this.address
-}
-
-output "db_port" {
-  description = "PostgreSQL port."
-  value       = aws_db_instance.this.port
-}
-
-output "db_name" {
-  description = "Initial database name."
-  value       = aws_db_instance.this.db_name
-}
-
 output "db_identifier" {
   description = "RDS instance identifier."
   value       = aws_db_instance.this.identifier
@@ -27,4 +11,17 @@ output "db_subnet_group_name" {
 output "master_user_secret_arn" {
   description = "AWS Secrets Manager ARN for RDS master credentials."
   value       = aws_db_instance.this.master_user_secret[0].secret_arn
+}
+
+output "endpoint" {
+  description = "RDS PostgreSQL endpoint"
+  value       = aws_db_instance.this.address
+}
+
+output "port" {
+  value = aws_db_instance.this.port
+}
+
+output "database_name" {
+  value = aws_db_instance.this.db_name
 }

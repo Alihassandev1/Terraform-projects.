@@ -25,7 +25,3 @@ variable "project_name" {
   description = "The name of the project"
   default     = "image"
 }
-
-variable "app_port" {
-  default = "8000"
-}

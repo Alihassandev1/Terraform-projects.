@@ -23,8 +23,25 @@ resource "aws_security_group" "ec2" {
 
   ingress {
     description     = "Allow traffic from ALB"
-    from_port       = var.app_port
-    to_port         = var.app_port
+    from_port       = 3000
+    to_port         = 3000
+    protocol        = "tcp"
+    security_groups = [aws_security_group.alb.id]
+  }
+
+  tags = {
+    Name = "${var.project_name}-ec2-sg"
+  }
+}
+
+resource "aws_security_group" "backend"{
+  name        = "${var.project_name}-backend-sg"
+  description = "Allow application traffic only from ALB"
+  vpc_id      =  aws_vpc.tf_vpc.id
+  ingress {
+    description     = "Allow traffic from ALB"
+    from_port       = 3001
+    to_port         = 3001
     protocol        = "tcp"
     security_groups = [aws_security_group.alb.id]
   }

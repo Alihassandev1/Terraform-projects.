@@ -46,15 +46,15 @@ variable "frontend_image" {
 
 # ---------- Container settings ----------
 variable "backend_port" {
-  description = "Port the backend listens on"
+  description = "Port the backend listens on (NestJS, EXPOSE 3001)"
   type        = number
-  default     = 3000
+  default     = 3001
 }
 
 variable "frontend_port" {
-  description = "Port the frontend listens on"
+  description = "Port the frontend listens on (Next.js, EXPOSE 3000)"
   type        = number
-  default     = 80
+  default     = 3000
 }
 
 variable "task_cpu" {

@@ -5,11 +5,6 @@ variable "project_name" {
   default     = "image"
 }
 
-variable "vpc_id" {
-  description = "VPC ID where RDS will be deployed."
-  type        = string
-}
-
 variable "private_subnet_ids" {
   description = "Private subnet IDs across at least two AZs."
   type        = list(string)

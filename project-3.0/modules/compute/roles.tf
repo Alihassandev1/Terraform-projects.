@@ -35,7 +35,6 @@ resource "aws_iam_role_policy" "task_execution_secrets" {
       Effect = "Allow"
       Action = ["secretsmanager:GetSecretValue"]
       Resource = [
-        var.db_url_secret_arn,
         data.aws_secretsmanager_secret.jwt.arn,
         data.aws_secretsmanager_secret.lambda_api_key.arn
       ]
@@ -90,7 +89,6 @@ resource "aws_iam_role_policy" "task_secrets" {
       Effect = "Allow"
       Action = ["secretsmanager:GetSecretValue"]
       Resource = [
-        var.db_url_secret_arn,
         data.aws_secretsmanager_secret.jwt.arn,
         data.aws_secretsmanager_secret.lambda_api_key.arn
       ]

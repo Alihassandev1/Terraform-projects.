@@ -92,7 +92,34 @@ variable "cors_origin" {
 }
 
 # ---------- Secrets (Secrets Manager ARNs, plain-string secrets) ----------
-variable "db_url_secret_arn" {
-  description = "Secret holding the full database connection URL"
+variable "db_master_secret_arn" {
+  description = "Secrets Manager ARN containing the full database connection URL"
+  type        = string
+}
+
+variable "alb_certificate_arn" {
+  description = "Validated ACM certificate ARN; null for HTTP-only dev"
+  type        = string
+  default     = null
+}
+
+variable "alb_domain_name" {
+  description = "Domain name covered by the ACM certificate"
+  type        = string
+  default     = null
+}
+
+variable "db_host" {
+  description = "RDS instance endpoint"
+  type        = string
+}
+
+variable "db_port" {
+  description = "RDS instance port"
+  type        = number
+}
+
+variable "db_name" {
+  description = "RDS database name"
   type        = string
 }

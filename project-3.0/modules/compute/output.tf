@@ -24,9 +24,13 @@ output "frontend_task_definition_arn" {
 }
 
 output "ecs_execution_role_arn" {
-  value = aws_iam_role.ecs_execution_role.arn
+  value = aws_iam_role.task_execution.arn
 }
 
 output "backend_task_role_arn" {
-  value = aws_iam_role.backend_task_role.arn
+  value = aws_iam_role.task.arn
+}
+
+output "lambda_api_url" {
+  value = data.aws_secretsmanager_secret.lambda_api_key
 }

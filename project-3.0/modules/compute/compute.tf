@@ -10,8 +10,8 @@ resource "aws_ecs_task_definition" "backend" {
   cpu    = var.task_cpu
   memory = var.task_memory
 
-  execution_role_arn = aws_iam_role.ecs_execution_role.arn
-  task_role_arn      = aws_iam_role.backend_task_role.arn
+  execution_role_arn = aws_iam_role.task_execution.arn
+  task_role_arn      = aws_iam_role.task.arn
 
   container_definitions = jsonencode([
     {
@@ -25,34 +25,50 @@ resource "aws_ecs_task_definition" "backend" {
       }]
 
       environment = [
-        {
-          name  = "S3_BUCKET"
-          value = var.s3_bucket_name
-        },
-        {
-          name  = "AWS_REGION"
-          value = var.aws_region
-        },
-        {
-          name  = "CORS_ORIGIN"
-          value = var.cors_origin
-        }
-      ]
+      {
+        name  = "S3_BUCKET"
+        value = var.s3_bucket_name
+      },
+      {
+        name  = "AWS_REGION"
+        value = var.aws_region
+      },
+      {
+        name  = "CORS_ORIGIN"
+        value = var.cors_origin
+      },
+      {
+        name  = "DB_HOST"
+        value = var.db_host
+      },
+      {
+        name  = "DB_PORT"
+        value = tostring(var.db_port)
+      },
+      {
+        name  = "DB_NAME"
+        value = var.db_name
+      }
+    ]
 
       secrets = [
-        {
-          name      = "DATABASE_URL"
-          valueFrom = var.db_url_secret_arn
-        },
-        {
-          name      = "JWT_SECRET"
-          valueFrom = data.aws_secretsmanager_secret.jwt.arn
-        },
-        {
-          name      = "LAMBDA_API_KEY"
-          valueFrom = data.aws_secretsmanager_secret.lambda_api_key.arn
-        }
-      ]
+      {
+        name      = "DB_USERNAME"
+        valueFrom = "${var.db_master_secret_arn}:username::"
+      },
+      {
+        name      = "DB_PASSWORD"
+        valueFrom = "${var.db_master_secret_arn}:password::"
+      },
+      {
+        name      = "JWT_SECRET"
+        valueFrom = data.aws_secretsmanager_secret.jwt.arn
+      },
+      {
+        name      = "LAMBDA_API_KEY"
+        valueFrom = data.aws_secretsmanager_secret.lambda_api_key.arn
+      }
+    ]
 
       logConfiguration = {
         logDriver = "awslogs"
@@ -75,7 +91,7 @@ resource "aws_ecs_task_definition" "frontend" {
   cpu    = var.task_cpu
   memory = var.task_memory
 
-  execution_role_arn = aws_iam_role.ecs_execution_role.arn
+  execution_role_arn = aws_iam_role.task_execution.arn
 
   container_definitions = jsonencode([
     {

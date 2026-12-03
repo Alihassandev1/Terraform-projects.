@@ -8,10 +8,11 @@ variable "backend_image" {
   type        = string
 }
 
-variable "db_url_secret_arn" {
-  description = "Secrets Manager ARN containing the full database connection URL"
+variable "lambda_image" {
+  description = "Lambda ECR image URI"
   type        = string
 }
+
 
 variable "alb_certificate_arn" {
   description = "Validated ACM certificate ARN; null for HTTP-only dev"

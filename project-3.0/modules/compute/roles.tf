@@ -88,7 +88,7 @@ resource "aws_iam_role_policy" "task_secrets" {
       Effect = "Allow"
       Action = ["secretsmanager:GetSecretValue"]
       Resource = [
-        data.aws_secretsmanager_secret.image.arn
+        var.db_master_secret_arn,
       ]
     }]
   })

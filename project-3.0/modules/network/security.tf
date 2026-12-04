@@ -103,3 +103,19 @@ resource "aws_security_group" "db" {
     Name = "${var.project_name}-db-sg"
   }
 }
+
+resource "aws_vpc_security_group_egress_rule" "alb_to_frontend" {
+  security_group_id            = aws_security_group.alb.id
+  referenced_security_group_id = aws_security_group.ec2.id
+  ip_protocol = "tcp"
+  from_port   = 3000
+  to_port     = 3000
+}
+
+resource "aws_vpc_security_group_egress_rule" "alb_to_backend" {
+  security_group_id            = aws_security_group.alb.id
+  referenced_security_group_id = aws_security_group.ec2.id
+  ip_protocol = "tcp"
+  from_port   = 3001
+  to_port     = 3001
+}

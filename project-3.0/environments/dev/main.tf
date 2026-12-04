@@ -70,7 +70,5 @@ module "lambda" {
 
   lambda_image = var.lambda_image
   image_bucket_arn = module.storage.s3_bucket_arn
-  backend_url = ""
-  lambda_api_key = module.compute.lambda_api_url
   depends_on = [module.db]
 }

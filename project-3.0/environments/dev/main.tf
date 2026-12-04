@@ -18,9 +18,9 @@ module "lb" {
 
   project_name = "image"
 
-  vpc_id                = module.network.vpc_id
-  public_subnet_ids     = module.network.public_subnet_ids
-  alb_security_group_id = module.network.alb_security_group_id
+  vpc_id                    = module.network.vpc_id
+  public_subnet_ids         = module.network.public_subnet_ids
+  alb_security_group_id     = module.network.alb_security_group_id
   frontend_target_group_arn = module.lb.frontend_target_group_arn
   backend_target_group_arn  = module.lb.backend_target_group_arn
 
@@ -44,9 +44,9 @@ module "compute" {
 
   project_name = "image"
 
-  frontend_image = var.frontend_image
-  backend_image  = var.backend_image
-  private_subnet_ids   = module.network.private_subnet_ids
+  frontend_image        = var.frontend_image
+  backend_image         = var.backend_image
+  private_subnet_ids    = module.network.private_subnet_ids
   app_security_group_id = module.network.app_security_group_id
 
   frontend_target_group_arn = module.lb.frontend_target_group_arn
@@ -68,7 +68,7 @@ module "compute" {
 module "lambda" {
   source = "../../modules/lambda"
 
-  lambda_image = var.lambda_image
+  lambda_image     = var.lambda_image
   image_bucket_arn = module.storage.s3_bucket_arn
-  depends_on = [module.db]
+  depends_on       = [module.db]
 }

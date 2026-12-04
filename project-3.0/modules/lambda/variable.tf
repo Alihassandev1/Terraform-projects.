@@ -9,6 +9,10 @@ variable "lambda_image" {
   type        = string
 }
 
+variable "bucket_name" {
+  type        = string
+}
+
 variable "architecture" {
   description = "Lambda CPU architecture; the repository Dockerfile currently builds linux/amd64"
   type        = string

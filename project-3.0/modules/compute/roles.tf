@@ -35,8 +35,7 @@ resource "aws_iam_role_policy" "task_execution_secrets" {
       Effect = "Allow"
       Action = ["secretsmanager:GetSecretValue"]
       Resource = [
-        data.aws_secretsmanager_secret.jwt.arn,
-        data.aws_secretsmanager_secret.lambda_api_key.arn
+        data.aws_secretsmanager_secret.image.arn
       ]
     }]
   })
@@ -89,8 +88,7 @@ resource "aws_iam_role_policy" "task_secrets" {
       Effect = "Allow"
       Action = ["secretsmanager:GetSecretValue"]
       Resource = [
-        data.aws_secretsmanager_secret.jwt.arn,
-        data.aws_secretsmanager_secret.lambda_api_key.arn
+        data.aws_secretsmanager_secret.image.arn
       ]
     }]
   })

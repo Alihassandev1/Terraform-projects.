@@ -62,11 +62,11 @@ resource "aws_ecs_task_definition" "backend" {
       },
       {
         name      = "JWT_SECRET"
-        valueFrom = data.aws_secretsmanager_secret.jwt.arn
+        valueFrom = "${data.aws_secretsmanager_secret.image.arn}:image/backend/jwt-secret::"
       },
       {
         name      = "LAMBDA_API_KEY"
-        valueFrom = data.aws_secretsmanager_secret.lambda_api_key.arn
+        valueFrom = "${data.aws_secretsmanager_secret.image.arn}:image/lambda/api-key::"
       }
     ]
 

@@ -28,17 +28,7 @@ variable "image_bucket_arn" {
 variable "backend_url" {
   description = "Public ALB origin reachable by Lambda; the backend listener must route /internal/* to the backend"
   type        = string
-
-  validation {
-    condition     = can(regex("^https?://", var.backend_url))
-    error_message = "backend_url must start with http:// or https://."
-  }
-}
-
-variable "lambda_api_key" {
-  description = "Shared callback API key expected by the backend"
-  type        = string
-  sensitive   = true
+  default     = ""
 }
 
 variable "memory_size" {

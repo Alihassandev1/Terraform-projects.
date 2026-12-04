@@ -14,7 +14,7 @@ resource "aws_lambda_function" "image_processor" {
   environment {
     variables = {
       BACKEND_URL   = var.backend_url
-      LAMBDA_API_KEY = data.aws_secretsmanager_secret_version.lambda_api_key.secret_string
+      LAMBDA_API_KEY = local.lambda_api_key
       NOTIFY_MODE   = "api"
       MAX_WIDTH     = tostring(var.max_width)
       JPEG_QUALITY  = tostring(var.jpeg_quality)

@@ -26,6 +26,7 @@ module "lb" {
 
   frontend_port = 3000
   backend_port  = 3001
+  backend_health_check_path = "/api/health"
 
   certificate_arn = var.alb_certificate_arn
   domain_name     = var.alb_domain_name

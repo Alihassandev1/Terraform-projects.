@@ -11,6 +11,7 @@ module "db" {
 
 module "storage" {
   source = "../../modules/storage"
+  alb_origin = module.lb.alb_origin
 }
 
 module "lb" {

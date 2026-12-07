@@ -36,23 +36,6 @@ resource "aws_security_group" "ec2" {
 
 # Retained for compatibility with the existing network module state.
 # ECS services use aws_security_group.ec2 as their shared task security group.
-resource "aws_security_group" "backend" {
-  name        = "${var.project_name}-backend-sg"
-  description = "Legacy backend security group; not attached to ECS tasks"
-  vpc_id      = aws_vpc.tf_vpc.id
-
-  egress {
-    description = "Outbound connections"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  tags = {
-    Name = "${var.project_name}-backend-sg"
-  }
-}
 
 resource "aws_security_group" "db" {
   name        = "${var.project_name}-db-sg"

@@ -23,7 +23,7 @@ GitHub OIDC and an IAM role — no static access key/secret key secrets.
 
 ### 1.1 Fork the repos
 
-- [] Fork all three repos
+- [ ] Fork all three repos
 - [ ] Clone the forks and confirm the default branch
 
 ### 1.2 ECR
